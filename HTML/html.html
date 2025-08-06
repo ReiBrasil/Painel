@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biosphera Tecnologia Nuvem FCO-DOCS</title>
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <script src="../JS/script.js" defer></script>
+</head>
+<body class="ground">
+    <div class="titulo">
+        <h1><center>PAINEL DE SENHA</center></h1>
+    </div>
+
+    <div class="panel-container">
+        <!-- Espaçamento simples -->
+        <div class="espaçamento" id="espaçamentosimples">
+            <h2>.</h2>
+        </div>
+
+        <!-- Botões laterais -->
+        <div class="pagination-lateral" id="paginationLateral">
+            <button id="prevBtn" class="lateral-button left" onclick="changePage(-1)">←</button>
+            <button id="nextBtn" class="lateral-button right" onclick="changePage(1)">→</button>
+        </div>
+
+        <!-- Grade de senhas -->
+        <div class="password-grid" id="passwordGrid">
+            <!-- Senhas carregadas via JS -->
+        </div>
+
+        <!-- Seleção preferencial -->
+        <div id="passwordSelection" class="hidden">
+            <h3>Selecionar tipo da senha</h3>
+            <div id="selectedPassword" style="margin-bottom: 10px;"></div>
+
+            <!-- Número da senha em destaque -->
+            <div id="passwordNumber" style="font-size: 40px; font-weight: bold; margin: 20px 0; color: #007bff;"></div>
+
+            <button onclick="selectType('preferencial')">Preferencial</button>
+            <button onclick="selectType('naoPreferencial')">Não Preferencial</button>
+            <button onclick="backToPasswords()">Voltar para as Senhas</button>
+        </div>
+    </div>
+    
+    <div id="paginationDots" class="pagination-dots">
+        <!-- As bolinhas serão geradas aqui dinamicamente via JavaScript -->
+    </div>
+</body>
+</html>

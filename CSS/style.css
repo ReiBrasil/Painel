@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.ground {
+    background-color: rgb(255, 255, 255);
+    background-image: url(../IMG/BIOSPHERA.jpg);
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    background-attachment: scroll;
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding-top: 15vh; /* Valor padrão */
+    transition: padding-top 0.5s ease-in-out; /* Transição suave */
+}
+
+.titulo {
+    width: 80vw;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.705);
+    border-radius: 20px;
+    position: fixed;
+    top: 1vh; /* Vai para o topo da tela */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.panel-container {
+    text-align: center;
+    width: 80vw;
+    background-color: rgba(255, 255, 255, 0.534);
+    border-radius: 20px;
+    padding: 20px;
+    position: fixed;
+    top: 14vh;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.espaçamento {
+    color: #00000000;
+}
+
+.password-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 90px;
+    margin-bottom: 20px;
+    justify-items: center;
+    transition: transform 0.8s ease-in-out;
+}
+
+.password-grid .password {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    width: 280px;
+    height: 90px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.2;
+}
+
+.password-grid .password.selected {
+    background-color: #28a745;
+}
+
+.password-grid .password:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+}
+
+.pagination-lateral {
+    position: fixed;
+    top: 55%;
+    left: 0;
+    width: 100vw;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 2000;
+}
+
+.lateral-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.lateral-button.left {
+    left: 2vw;
+}
+
+.lateral-button.right {
+    right: 2vw;
+}
+
+.lateral-button:hover {
+    background-color: #007bff;
+}
+
+.lateral-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#passwordSelection {
+    margin-top: 20px;
+}
+
+#passwordSelection button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* -------------------------- */
+/* AJUSTES RESPONSIVOS ADICIONADOS */
+/* -------------------------- */
+
+@media (min-width: 1440px) {
+    .panel-container {
+        top: 20vh; /* Mais centralizado em telas grandes */
+    }
+
+    .lateral-button.left {
+        left: 2%; /* Traz botões mais para o centro */
+    }
+
+    .lateral-button.right {
+        right: 2%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .password-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .password-grid .password {
+        width: 180px;
+        height: 70px;
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    .lateral-button.left {
+        left: 1%; /* Mais próximo do centro */
+    }
+
+    .lateral-button.right {
+        right: 1%;
+    }
+
+    .panel-container {
+        top: 18vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .lateral-button.left {
+        left: 5%;
+    }
+
+    .lateral-button.right {
+        right: 5%;
+    }
+
+    .panel-container {
+        top: 16vh;
+    }
+
+    .password-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .password-grid .password {
+        width: 95vw;
+        max-width: 350px;
+        height: 60px;
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .titulo {
+        width: 95vw;
+        font-size: 16px;
+    }
+
+    .panel-container {
+        width: 95vw;
+        padding: 15px;
+        top: 14vh;
+    }
+
+    .password-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .password-grid .password {
+        width: 90vw;
+        max-width: 98vw;
+        height: 50px;
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .lateral-button {
+        font-size: 16px;
+        padding: 10px 16px;
+    }
+
+    .lateral-button.left {
+        left: 10%;
+    }
+
+    .lateral-button.right {
+        right: 10%;
+    }
+
+    #passwordSelection button {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}
+
+/* Contêiner das bolinhas */
+.pagination-dots {
+    position: fixed;
+    bottom: 5vh; /* Ajuste para ficar acima da parte inferior da tela */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+}
+
+/* Estilo de cada bolinha */
+.pagination-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Estilo para bolinha ativa */
+.pagination-dots .dot.active {
+    background-color: #007bff;
+}
+
+/* Quando a tela for em modo fullscreen, muda a posição para baixo */
+@media (min-width: 1024px) {
+    .pagination-dots {
+        bottom: 3vh; /* Ajuste o valor se necessário */
+    }
+}
+
+body:fullscreen .password-grid .password,
+body:-webkit-full-screen .password-grid .password,
+body:-moz-full-screen .password-grid .password,
+body:-ms-fullscreen .password-grid .password {
+    height: 125px !important;
+    padding-top: 19px !important;
+    padding-bottom: 19px !important;
+    font-size: 18px !important;
+    transition: all 0.3s;
+}
+
+body .password-grid .password {
+    transition: all 0.3s;
+}
+
+body.is-fullscreen .password-grid .password {
+    height: 125px !important;
+    padding-top: 19px !important;
+    padding-bottom: 19px !important;
+    font-size: 18px !important;
+}
